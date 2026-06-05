@@ -19,5 +19,5 @@ jobs:
           controlplane-url: https://99b4303b.console.riptides.io
           audience: riptides
           version: v0.5.17-rc1
-      - name: Wait (30 min for testing)
-        run: sleep 1800
+      - name: Wait (31 min for testing)
+        run: sleep 1860
