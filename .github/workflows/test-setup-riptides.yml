@@ -1,0 +1,23 @@
+name: Test setup-riptides
+
+on:
+  workflow_dispatch:
+  push:
+    branches-ignore:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: riptideslabs/setup-riptides@main
+        with:
+          controlplane-url: https://99b4303b.console.riptides.io
+          audience: riptides
+          version: v0.5.17-rc1
+      - name: Wait (30 min for testing)
+        run: sleep 1800
